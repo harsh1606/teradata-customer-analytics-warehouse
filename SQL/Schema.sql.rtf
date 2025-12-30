@@ -1,0 +1,56 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww30040\viewh18980\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+## Customer_Dim\
+create multiset table customer_dim(\
+        customer_sk INTEGER GENERATED ALWAYS AS IDENTITY\
+            (START WITH 1 INCREMENT BY 1 NO CYCLE) NOT NULL,\
+        customer_id integer,\
+        country varchar(50),\
+        effective_start_date date,\
+        effective_end_date date,\
+        current_flag char(1)\
+)\
+primary index (customer_id);\
+\
+\
+## Product_dim\
+create multiset table product_dim(\
+        product_id varchar(20),\
+        description varchar(100)\
+)\
+unique primary index (product_id);\
+\
+\
+## Date_Dim\
+CREATE MULTISET TABLE date_dim (\
+  date_key DATE,\
+  year_num INTEGER,\
+  month_num INTEGER,\
+  month_name VARCHAR(15),\
+  day_num INTEGER\
+)\
+UNIQUE PRIMARY INDEX (date_key);\
+\
+\
+\
+## Sales_fact\
+CREATE MULTISET TABLE sales_fact (\
+  invoice_id VARCHAR(20),\
+  customer_id INTEGER,\
+  product_id VARCHAR(20),\
+  quantity INTEGER,\
+  revenue DECIMAL(12,2),\
+  invoice_date DATE\
+)\
+PRIMARY INDEX (customer_id)\
+PARTITION BY RANGE_N(\
+  invoice_date BETWEEN DATE '2010-01-01'\
+  AND DATE '2012-12-31'\
+  EACH INTERVAL '1' MONTH\
+);}
